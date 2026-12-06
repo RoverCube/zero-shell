@@ -10,7 +10,7 @@ if [ $username = "root" ]; then
   echo 'dont execute as root dumbass'
   exit
 fi
-
+echo $1
 # confirm empty dots
 if [ $1 = "" ]; then
   echo "since $1 is empty, i need your dot files location
@@ -85,19 +85,18 @@ fi
 
 # dots
 clear
-echo "copying dots
+echo -e "copying dots
 this may take a while
-so be patient
-
-$dotdir >> ${HOME}/.config/
-"
+so be patient\n
+$dotdir >> ${HOME}/.config/\n"
 cp -r $1 ${HOME}/.config/
 
 # fonts I like :]
 clear
 curl "https://www.1001fonts.com/download/propaganda.zip" -o /tmp/propaganda.zip
-unzip /tmp/propaganda.zip -x license.txt propagnd.txt -d /usr/share/fonts/
+sudo unzip /tmp/propaganda.zip -x license.txt propagnd.txt -d /usr/share/fonts/
 
 # reboot
+clear
 read -p "press anything to reboot now" -n 1
 reboot now
