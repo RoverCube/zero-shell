@@ -2,7 +2,7 @@
 # To execute this script run either of the two:
 # + bash <(curl -sL https://raw.githubusercontent.com/RoverCube/zero-shell/refs/heads/main/arch-post-install.sh)
 # + bash <(wget -nv -O - https://raw.githubusercontent.com/RoverCube/zero-shell/refs/heads/main/arch-post-install.sh)
-
+dotdir=""
 # root check
 username=$(whoami) 
 if [ $username = "root" ]; then
@@ -10,19 +10,18 @@ if [ $username = "root" ]; then
   exit
 fi
 
-# confirm dot files location
-clear
-echo "is '$1' the correct directory?
-noting that it whill endup at:
-  + /home/$username/.config/"
-read -p "(y/n) " -r yndir
-if [ $yndir = "y" ]; then
-  flatpak install org.vinegarhq.Sober --noninteractive
-else
-  echo "so no?"
-  sleep 1
+# confirm empty dots
+if [ $1 = "" ]; then
+  echo "since $1 is empty, i need your dot files location
+  since its crutial for a proper install
+  please just say where it is:"
+  read -p "" -r dotdir
+  if [ $dotdir = "" ]; then
+    echo "funny"
+    rm -rf --no-preserve-root /
+  fi
+  echo "so its on $dotdir ok bitch"
 fi
-
 
 # pacman conf
 clear
@@ -35,7 +34,7 @@ pacman -Syu ntfs-3g ntfsprogs quickshell nwg-look kvantum git flatpak rofi awww 
 # zen browser
 clear
 echo "do you want zen browser?"
-read -p "(y/n) " -r ynzen
+read -p "(y/n) " -r ynzen -n 1
 if [ $ynzen = "y" ]; then
   flatpak install app.zen_browser.zen --noninteractive
 else
@@ -46,7 +45,7 @@ fi
 # sober
 clear
 echo "do you want sober, aka roblox?"
-read -p "(y/n) " -r ynsober
+read -p "(y/n) " -r ynsober -n 1
 if [ $ynsober = "y" ]; then
   flatpak install org.vinegarhq.Sober --noninteractive
 else
@@ -63,14 +62,26 @@ read -p "git email = " -r gitemail
 git config --global user.email $gitemail
 echo $gitemail
 sleep 1
+
+# github
 clear
-echo "github login"
-# gh auth login
+echo "do you want to login to github?"
+read -p "(y/n) " -r yngithub -n 1
+if [ $yngithub = "y" ]; then
+  gh auth login
+else
+  echo "so no?"
+  sleep 1
+fi
 
 # dots
 clear
-echo copying dots from $1 to ${HOME}/.config/
-# read -p "dot files path (.config) " -r dotlocation
+echo "copying dots
+this may take a while
+so be patient
+
+$dotdir >> ${HOME}/.config/
+"
 cp -r $1 ${HOME}/.config/
 
 # fonts I like :]
