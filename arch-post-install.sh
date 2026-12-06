@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # To execute this script run either of the two:
-# + bash <(curl -sL ${GIST_URL})
-# + bash <(wget -nv -O - ${GIST_URL}
+# + bash <(curl -sL https://raw.githubusercontent.com/RoverCube/zero-shell/refs/heads/main/arch-post-install.sh)
+# + bash <(wget -nv -O - https://raw.githubusercontent.com/RoverCube/zero-shell/refs/heads/main/arch-post-install.sh)
 
 # root check
 username=$(whoami) 
