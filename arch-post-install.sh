@@ -10,9 +10,9 @@ if [ $username = "root" ]; then
   echo 'dont execute as root dumbass'
   exit
 fi
-echo $1
+
 # confirm empty dots
-if [ $1 = "" ]; then
+if [ -z "$1" ]; then
   echo "since $1 is empty, i need your dot files location
   since its crutial for a proper install
   please just say where it is:"
