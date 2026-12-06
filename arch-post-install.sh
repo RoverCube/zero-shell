@@ -2,6 +2,8 @@
 # To execute this script run the following on a terminal:
 # git clone https://github.com/RoverCube/zero-shell.git /tmp/clone; bash /tmp/clone/arch-post-install.sh; rm -r /tmp/clone
 
+clear
+
 dotdir=""
 
 # root check
