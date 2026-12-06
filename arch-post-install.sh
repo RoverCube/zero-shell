@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# To execute this script run either of the two:
-# + bash <(curl -sL https://raw.githubusercontent.com/RoverCube/zero-shell/refs/heads/main/arch-post-install.sh)
-# + bash <(wget -nv -O - https://raw.githubusercontent.com/RoverCube/zero-shell/refs/heads/main/arch-post-install.sh)
+# To execute this script run the following on a terminal:
+# git clone https://github.com/RoverCube/zero-shell.git /tmp/clone; bash /tmp/clone/arch-post-install.sh; rm -r /tmp/clone
+
 dotdir=""
+
 # root check
 username=$(whoami) 
 if [ $username = "root" ]; then
@@ -35,7 +36,7 @@ pacman -Syu ntfs-3g ntfsprogs quickshell nwg-look kvantum git flatpak rofi awww 
 clear
 echo "do you want zen browser?"
 read -p "(y/n) " -r ynzen -n 1
-if [ $ynzen = "y" ]; then
+if [ $ynzen = "y" ] || [ $ynzen = "Y" ]; then
   flatpak install app.zen_browser.zen --noninteractive
 else
   echo "so no?"
@@ -46,7 +47,7 @@ fi
 clear
 echo "do you want sober, aka roblox?"
 read -p "(y/n) " -r ynsober -n 1
-if [ $ynsober = "y" ]; then
+if [ $ynsober = "y" ] || [ $ynsober = "Y" ]; then
   flatpak install org.vinegarhq.Sober --noninteractive
 else
   echo "so no?"
@@ -57,17 +58,21 @@ fi
 clear
 read -p "git username = " -r gitname
 git config --global user.name $gitname
-echo $gitname
+echo "then your name is
+$gitname"
+sleep 1
+
 read -p "git email = " -r gitemail
 git config --global user.email $gitemail
-echo $gitemail
+echo "then your email is
+$gitemail"
 sleep 1
 
 # github
 clear
 echo "do you want to login to github?"
 read -p "(y/n) " -r yngithub -n 1
-if [ $yngithub = "y" ]; then
+if [ $yngithub = "y" ] || [ $yngithub = "Y" ]; then
   gh auth login
 else
   echo "so no?"
