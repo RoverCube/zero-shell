@@ -36,7 +36,7 @@ pacman -Syu ntfs-3g ntfsprogs quickshell nwg-look kvantum git flatpak rofi awww 
 # zen browser
 clear
 echo "do you want zen browser?"
-read -p "(y/n) " -r ynzen -n 1
+read -p "(y/n) " -n 1 -r ynzen
 if [ $ynzen = "y" ] || [ $ynzen = "Y" ]; then
   flatpak install app.zen_browser.zen --noninteractive
 else
@@ -47,7 +47,7 @@ fi
 # sober
 clear
 echo "do you want sober, aka roblox?"
-read -p "(y/n) " -r ynsober -n 1
+read -p "(y/n) " -n 1 -r ynsober
 if [ $ynsober = "y" ] || [ $ynsober = "Y" ]; then
   flatpak install org.vinegarhq.Sober --noninteractive
 else
@@ -72,7 +72,7 @@ sleep 1
 # github
 clear
 echo "do you want to login to github?"
-read -p "(y/n) " -r yngithub -n 1
+read -p "(y/n) " -n 1 -r yngithub
 if [ $yngithub = "y" ] || [ $yngithub = "Y" ]; then
   gh auth login
 else
