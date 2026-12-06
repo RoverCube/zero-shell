@@ -40,7 +40,8 @@ read -p "(y/n) " -n 1 -r ynzen
 if [ $ynzen = "y" ] || [ $ynzen = "Y" ]; then
   flatpak install app.zen_browser.zen --noninteractive
 else
-  echo "so no?"
+  echo -e "
+so no?"
   sleep 1
 fi
 
@@ -51,7 +52,8 @@ read -p "(y/n) " -n 1 -r ynsober
 if [ $ynsober = "y" ] || [ $ynsober = "Y" ]; then
   flatpak install org.vinegarhq.Sober --noninteractive
 else
-  echo "so no?"
+  echo -e "
+so no?"
   sleep 1
 fi
 
@@ -76,7 +78,8 @@ read -p "(y/n) " -n 1 -r yngithub
 if [ $yngithub = "y" ] || [ $yngithub = "Y" ]; then
   gh auth login
 else
-  echo "so no?"
+  echo -e "
+so no?"
   sleep 1
 fi
 
