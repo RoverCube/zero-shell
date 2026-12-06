@@ -5,7 +5,7 @@
 
 # root check
 username=$(whoami) 
-if [ $username = "root" ]
+if [ $username = "root" ]; then
   echo 'dont execute as root dumbass'
   exit
 fi
@@ -16,7 +16,7 @@ echo "is '$1' the correct directory?
 noting that it whill endup at:
   + /home/$username/.config/"
 read -p "(y/n) " -r yndir
-if [ $yndir = "y" ]
+if [ $yndir = "y" ]; then
   flatpak install org.vinegarhq.Sober --noninteractive
 else
   echo "so no?"
@@ -36,7 +36,7 @@ pacman -Syu ntfs-3g ntfsprogs quickshell nwg-look kvantum git flatpak rofi awww 
 clear
 echo "do you want zen browser?"
 read -p "(y/n) " -r ynzen
-if [ $ynzen = "y" ]
+if [ $ynzen = "y" ]; then
   flatpak install app.zen_browser.zen --noninteractive
 else
   echo "so no?"
@@ -47,7 +47,7 @@ fi
 clear
 echo "do you want sober, aka roblox?"
 read -p "(y/n) " -r ynsober
-if [ $ynsober = "y" ]
+if [ $ynsober = "y" ]; then
   flatpak install org.vinegarhq.Sober --noninteractive
 else
   echo "so no?"
