@@ -15,9 +15,9 @@ fi
 
 # confirm empty dots
 if [ -z "$1" ]; then
-  echo "since $1 is empty, i need your dot files location
+  echo 'since $1 is empty, i need your dot files location
   since its crutial for a proper install
-  please just say where it is:"
+  please just say where it is:'
   read -p "" -r dotdir
   if [ $dotdir = "" ]; then
     echo "funny..."
